@@ -2,6 +2,7 @@ import express from 'express';
 import mongoose from 'mongoose';
 import mocksRouter from './routers/mocks.router.js';
 import dotenv from 'dotenv';
+import { swaggerUi, specs } from './swagger.js';
 
 dotenv.config(); // Carga las variables de entorno
 
@@ -16,6 +17,9 @@ const PORT = process.env.PORT || 3000;
 mongoose.connect(MONGO_URI)
     .then(() => console.log('Conectado a MongoDB'))
     .catch(err => console.log('Error al conectar MongoDB:', err));
+
+// Integrar Swagger
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs));
 
 // Usar router
 app.use('/api/mocks', mocksRouter);
